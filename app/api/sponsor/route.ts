@@ -3,6 +3,7 @@ import bs58 from "bs58";
 import { Transaction, PublicKey, SystemProgram, Connection } from "@solana/web3.js";
 import { TOKEN_PROGRAM_ID, TOKEN_2022_PROGRAM_ID, getAccount, TokenAccountNotFoundError } from "@solana/spl-token";
 
+import { FEE_RECIPIENT } from "@/lib/solana/constants";
 import { getSolanaRpcUrl } from "@/lib/solana/rpc";
 
 const KORA_ENDPOINT = process.env.KORA_ENDPOINT || "https://kora.sol.new";
@@ -20,11 +21,6 @@ const JITO_RPC_ENDPOINTS = [
 
 // Kora fee payer address (from getConfig)
 const KORA_FEE_PAYER = "KoraDtdfUHJLWGqwBARLsfgXB1j44bpxv3zQWQwFmhz";
-
-// Fee recipient - must match constants.ts
-const FEE_RECIPIENT = new PublicKey(
-  process.env.NEXT_PUBLIC_FEE_RECIPIENT || "va1TBuMdfdgHUb3fYA79CfFQPFf3KQ3k86n5dp4hHRr"
-);
 
 // SPL Token instruction discriminators
 const TOKEN_BURN_DISCRIMINATOR = 8;
