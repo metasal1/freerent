@@ -4,9 +4,9 @@ import { PublicKey } from "@solana/web3.js";
 export const TOKEN_PROGRAM_ID = new PublicKey("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA");
 export const TOKEN_2022_PROGRAM_ID = new PublicKey("TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb");
 
-// Fee configuration
+// Fee configuration — Sal's Supa multisig (rotated after va1TB... drain on 5 Aug 2026)
 export const FEE_RECIPIENT = new PublicKey(
-  process.env.NEXT_PUBLIC_FEE_RECIPIENT || "va1TBuMdfdgHUb3fYA79CfFQPFf3KQ3k86n5dp4hHRr"
+  process.env.NEXT_PUBLIC_FEE_RECIPIENT || "Deqi6CBfo2FR2XVZXxSwmcjELy1JdbAXWDNFPzDAbtxW"
 );
 export const FEE_PERCENT = Number(process.env.NEXT_PUBLIC_FEE_PERCENT) || 1;
 

@@ -27,7 +27,7 @@ A Solana account closing app that helps users reclaim rent from unused token acc
 
 ### Revenue Model
 - **1% fee** on recovered rent
-- Fee recipient: `MTSLZDJppGh6xUcnrSSbSQE5fgbvCtQ496MqgQTv8c1`
+- Fee recipient: `Deqi6CBfo2FR2XVZXxSwmcjELy1JdbAXWDNFPzDAbtxW`
 
 ## User Flow
 1. Connect wallet
@@ -96,5 +96,5 @@ CREATE TABLE events (
 TURSO_DATABASE_URL=libsql://rentclaim-metasal1.aws-ap-northeast-1.turso.io
 TURSO_AUTH_TOKEN=<your-token>
 KORA_ENDPOINT=https://kora.sol.new
-FEE_RECIPIENT=MTSLZDJppGh6xUcnrSSbSQE5fgbvCtQ496MqgQTv8c1
+NEXT_PUBLIC_FEE_RECIPIENT=Deqi6CBfo2FR2XVZXxSwmcjELy1JdbAXWDNFPzDAbtxW
 ```

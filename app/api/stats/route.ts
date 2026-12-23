@@ -1,17 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
-import { Connection, PublicKey } from "@solana/web3.js";
+import { Connection } from "@solana/web3.js";
 import { getGlobalStats, getWalletStats, initDatabase } from "@/lib/db/turso";
+import { FEE_RECIPIENT } from "@/lib/solana/constants";
 import { getSolanaRpcUrl } from "@/lib/solana/rpc";
 
 const RPC_ENDPOINT = getSolanaRpcUrl();
-const FEE_RECIPIENT = "va1TBuMdfdgHUb3fYA79CfFQPFf3KQ3k86n5dp4hHRr";
 
 let dbInitialized = false;
 
 async function getFeeRecipientBalance(): Promise<number> {
   try {
     const connection = new Connection(RPC_ENDPOINT, "confirmed");
-    const balance = await connection.getBalance(new PublicKey(FEE_RECIPIENT));
+    const balance = await connection.getBalance(FEE_RECIPIENT);
     return balance / 1e9; // Convert lamports to SOL
   } catch {
     return 0;
